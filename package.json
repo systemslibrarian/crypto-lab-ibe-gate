@@ -4,13 +4,15 @@
   "description": "Browser demo of Boneh-Franklin BasicIdent Identity-Based Encryption over real BLS12-381 pairings (@noble/curves).",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:a11y": "playwright test",
     "test:mutations": "node scripts/mutations.mjs",
-    "test:mutations:hibe": "node scripts/hibe-mutations.mjs"
+    "test:mutations:hibe": "node scripts/hibe-mutations.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "repository": {
     "type": "git",

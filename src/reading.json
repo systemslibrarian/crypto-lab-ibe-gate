@@ -1,0 +1,10 @@
+[
+  {
+    "doi": "10.1007/3-540-44647-8_13",
+    "citation": "Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. Advances in Cryptology — CRYPTO 2001, 2001, pp. 213-229.",
+    "catalogId": "CL304",
+    "checkedUtc": "2026-12-21",
+    "label": "Identity-based encryption construction",
+    "note": "The original Boneh–Franklin conference paper for the IBE construction lineage."
+  }
+]
