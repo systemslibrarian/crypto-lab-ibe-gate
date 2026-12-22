@@ -222,6 +222,9 @@ Correctness: e(d_ID, U) = e(s·Q_ID, r·P) = e(Q_ID, P_pub)^r
 <!-- BEGIN GENERATED FURTHER READING -->
 
 - **Identity-based encryption construction.** Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. Advances in Cryptology — CRYPTO 2001, 2001, pp. 213-229. [doi:10.1007/3-540-44647-8_13](https://doi.org/10.1007/3-540-44647-8_13). The original Boneh–Franklin conference paper for the IBE construction lineage.
+- **Original identity-based cryptography proposal.** Adi Shamir. Identity-Based Cryptosystems and Signature Schemes. CRYPTO ’84, LNCS 196, pp. 47–53, 1985. [doi:10.1007/3-540-39568-7_5](https://doi.org/10.1007/3-540-39568-7_5). Shamir’s original identity-based cryptography proposal explains the trusted key-generation-center model. It is the historical problem statement and signature proposal, not the later Boneh–Franklin pairing-based encryption construction.
+- **Hashing identities to curve points.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Defines modern hash-to-curve methods relevant to the library-backed identity-to-BLS12-381 point mapping. This component reading does not certify the lab’s BasicIdent or certificateless composition as an interoperable protocol.
+- **EdDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The ECDSA specification is relevant to the real P-256 certificate signature in the PKI comparison. It is distinct from the pairing-based IBE construction and its key-generation trust model.
 
 <!-- END GENERATED FURTHER READING -->
 

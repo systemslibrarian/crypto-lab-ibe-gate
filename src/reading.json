@@ -6,5 +6,29 @@
     "checkedUtc": "2026-12-21",
     "label": "Identity-based encryption construction",
     "note": "The original Boneh–Franklin conference paper for the IBE construction lineage."
+  },
+  {
+    "label": "Original identity-based cryptography proposal",
+    "citation": "Adi Shamir. Identity-Based Cryptosystems and Signature Schemes. CRYPTO ’84, LNCS 196, pp. 47–53, 1985.",
+    "doi": "10.1007/3-540-39568-7_5",
+    "catalogId": "CL23130",
+    "checkedUtc": "2026-12-22",
+    "note": "Shamir’s original identity-based cryptography proposal explains the trusted key-generation-center model. It is the historical problem statement and signature proposal, not the later Boneh–Franklin pairing-based encryption construction."
+  },
+  {
+    "label": "Hashing identities to curve points",
+    "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023.",
+    "doi": "10.17487/RFC9380",
+    "catalogId": "CL18903",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines modern hash-to-curve methods relevant to the library-backed identity-to-BLS12-381 point mapping. This component reading does not certify the lab’s BasicIdent or certificateless composition as an interoperable protocol."
+  },
+  {
+    "label": "EdDSA in the digital signature standard",
+    "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "catalogId": "CL11487",
+    "checkedUtc": "2026-12-22",
+    "note": "The ECDSA specification is relevant to the real P-256 certificate signature in the PKI comparison. It is distinct from the pairing-based IBE construction and its key-generation trust model."
   }
 ]

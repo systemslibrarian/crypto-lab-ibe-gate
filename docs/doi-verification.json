@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:50:07.279533+00:00",
+  "checkedUtc": "2026-12-22T02:44:25.997175+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -29,6 +29,106 @@
       "catalogSourceAtCheck": "https://eprint.iacr.org/2001/090",
       "editionNote": "Cites the 2001 conference edition. The catalog identifies the 2001 preprint; no byte-equivalence claim.",
       "citation": "Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. Advances in Cryptology — CRYPTO 2001, 2001, pp. 213-229."
+    },
+    {
+      "doi": "10.1007/3-540-39568-7_5",
+      "crossrefDoi": "10.1007/3-540-39568-7_5",
+      "title": "Identity-Based Cryptosystems and Signature Schemes",
+      "authors": [
+        "Adi Shamir"
+      ],
+      "editors": [],
+      "year": 1985,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Adi Shamir. Identity-Based Cryptosystems and Signature Schemes. CRYPTO ’84, LNCS 196, pp. 47–53, 1985.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-39568-7_5",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-39568-7_5",
+      "catalogId": "CL23130",
+      "checkedUtc": "2026-12-22T02:44:25.995802+00:00",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-39568-7_5",
+      "editionNote": "CRYPTO 1984 proceedings published in 1985, verified in publisher citation and copyright. Crossref has no issued year; catalog year 2007 and later online archive dates are not used as the original publication year.",
+      "catalogRowAtCheck": 48594,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current catalog. Catalog year is 2007; reading uses the original 1985 proceedings edition verified from publisher and author institution. Archive date is not treated as publication year."
+    },
+    {
+      "doi": "10.17487/RFC9380",
+      "crossrefDoi": "10.17487/rfc9380",
+      "title": "Hashing to Elliptic Curves",
+      "authors": [
+        "A. Faz-Hernandez",
+        "S. Scott",
+        "N. Sullivan",
+        "R. S. Wahby",
+        "C. A. Wood"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023.",
+      "officialSource": "https://www.rfc-editor.org/rfc/rfc9380.html",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9380",
+      "catalogId": "CL18903",
+      "checkedUtc": "2026-12-22T02:44:25.996169+00:00",
+      "catalogRowAtCheck": 43936,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.186-5",
+      "crossrefDoi": "10.6028/nist.fips.186-5",
+      "title": "Digital Signature Standard (DSS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.186-5",
+      "catalogId": "CL11487",
+      "checkedUtc": "2026-12-22T02:44:25.997126+00:00",
+      "errataSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "catalogRowAtCheck": 35053,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:44:25.997168+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/3-540-44647-8_13",
+        "catalogId": "CL304",
+        "catalogRowAtCheck": 412,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Catalog records the original Boneh–Franklin 2001 work without a DOI; reading uses its published conference chapter DOI. Work identity matched; PDF byte equivalence is not inferred.",
+        "selectionReason": "The original Boneh–Franklin conference paper for the IBE construction lineage."
+      },
+      {
+        "doi": "10.1007/3-540-39568-7_5",
+        "catalogId": "CL23130",
+        "catalogRowAtCheck": 48594,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current catalog. Catalog year is 2007; reading uses the original 1985 proceedings edition verified from publisher and author institution. Archive date is not treated as publication year.",
+        "selectionReason": "Shamir’s original identity-based cryptography proposal explains the trusted key-generation-center model. It is the historical problem statement and signature proposal, not the later Boneh–Franklin pairing-based encryption construction."
+      },
+      {
+        "doi": "10.17487/RFC9380",
+        "catalogId": "CL18903",
+        "catalogRowAtCheck": 43936,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Defines modern hash-to-curve methods relevant to the library-backed identity-to-BLS12-381 point mapping. This component reading does not certify the lab’s BasicIdent or certificateless composition as an interoperable protocol."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.186-5",
+        "catalogId": "CL11487",
+        "catalogRowAtCheck": 35053,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "The ECDSA specification is relevant to the real P-256 certificate signature in the PKI comparison. It is distinct from the pairing-based IBE construction and its key-generation trust model."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current catalog work selection for original constructions, their security proofs and relevant implementation standards. Extensions and comparison readings are explicitly distinguished from the implemented lab; no cryptanalytic curation or change to scientific acceptance states."
 }
