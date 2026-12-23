@@ -149,23 +149,23 @@
       "title": "Malicious KGC Attacks in Certificateless Cryptography",
       "authors": [
         "Man Ho Au",
-        "Jing Chen",
-        "Joseph K. Liu",
         "Yi Mu",
+        "Jing Chen",
         "Duncan S. Wong",
+        "Joseph K. Liu",
         "Guomin Yang"
       ],
       "year": 2007,
       "venue": "Proceedings of the 2nd ACM Symposium on Information, Computer and Communications Security (ASIACCS 2007)",
       "publisher": "Association for Computing Machinery",
-      "citation": "Man Ho Au, Jing Chen, Joseph K. Liu, Yi Mu, Duncan S. Wong, Guomin Yang. Malicious KGC Attacks in Certificateless Cryptography. ASIACCS 2007, ACM, 2007, pp. 302-311.",
+      "citation": "Man Ho Au, Yi Mu, Jing Chen, Duncan S. Wong, Joseph K. Liu, Guomin Yang. Malicious KGC Attacks in Certificateless Cryptography. ASIACCS 2007, ACM, 2007, pp. 302-311.",
       "catalogId": "EP2006-0255",
       "catalogRowAtCheck": 12041,
       "metadataSource": "https://api.openalex.org/works/doi:10.1145/1229285.1266997",
       "checkedUtc": "2026-12-23",
       "pages": "302-311",
       "catalogYearAtCheck": 2006,
-      "editionNote": "Cites the ASIACCS 2007 proceedings version (OpenAlex publication year 2007). The catalog year 2006 is that of the ePrint 2006/255 preprint. Author order as in the catalog row; OpenAlex lists the same six authors."
+      "editionNote": "Cites the ASIACCS 2007 proceedings version (OpenAlex publication year 2007). The catalog year 2006 is that of the ePrint 2006/255 preprint. Author order follows the ASIACCS 2007 version as OpenAlex lists it; the catalog row lists the same six authors in the ePrint order (Au, Chen, Liu, Mu, Wong, Yang)."
     }
   ],
   "catalogSelection": {

@@ -37,11 +37,11 @@
     "doi": "10.1007/978-3-540-75651-4_19",
     "catalogId": "CL4647",
     "checkedUtc": "2026-12-23",
-    "note": "Builds certificateless encryption from an IBE scheme, a public-key scheme and a one-time MAC; Exhibit 7 follows its envelope order, but because it reuses IND-CPA BasicIdent the paper’s security theorem does not carry over to the lab."
+    "note": "Gives a generic certificateless encryption construction, the first proven secure in the standard model, including against a malicious-but-passive key-generation center; Exhibit 7 follows its envelope order, but because the lab reuses IND-CPA BasicIdent the paper’s security theorem does not carry over."
   },
   {
     "label": "Malicious key-generation-center attacks",
-    "citation": "Man Ho Au, Jing Chen, Joseph K. Liu, Yi Mu, Duncan S. Wong, Guomin Yang. Malicious KGC Attacks in Certificateless Cryptography. ASIACCS 2007, ACM, 2007, pp. 302-311.",
+    "citation": "Man Ho Au, Yi Mu, Jing Chen, Duncan S. Wong, Joseph K. Liu, Guomin Yang. Malicious KGC Attacks in Certificateless Cryptography. ASIACCS 2007, ACM, 2007, pp. 302-311.",
     "doi": "10.1145/1229285.1266997",
     "catalogId": "EP2006-0255",
     "checkedUtc": "2026-12-23",
@@ -56,7 +56,7 @@
     "note": "Defines modern hash-to-curve methods relevant to the library-backed identity-to-BLS12-381 point mapping. This component reading does not certify the lab’s BasicIdent or certificateless composition as an interoperable protocol."
   },
   {
-    "label": "EdDSA in the digital signature standard",
+    "label": "ECDSA in the digital signature standard",
     "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
     "doi": "10.6028/NIST.FIPS.186-5",
     "catalogId": "CL11487",
