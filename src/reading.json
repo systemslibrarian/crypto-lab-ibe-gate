@@ -16,6 +16,38 @@
     "note": "Shamir’s original identity-based cryptography proposal explains the trusted key-generation-center model. It is the historical problem statement and signature proposal, not the later Boneh–Franklin pairing-based encryption construction."
   },
   {
+    "label": "HIBE construction behind Exhibit 6",
+    "citation": "Somindu C. Ramanna, Sanjit Chatterjee, Palash Sarkar. Variants of Waters’ Dual System Primitives Using Asymmetric Pairings. Public Key Cryptography — PKC 2012, 2012, pp. 298-315.",
+    "doi": "10.1007/978-3-642-30057-8_18",
+    "catalogId": "EP2012-0024",
+    "checkedUtc": "2026-12-23",
+    "note": "Recasts Waters’ dual-system encryption for asymmetric (Type 3) pairings, the kind BLS12-381 provides; Exhibit 6’s root, department and user key delegation follows the hierarchical scheme in Appendix G of the full version (ePrint 2012/024)."
+  },
+  {
+    "label": "Original certificateless public key cryptography paper",
+    "citation": "Sattam S. Al-Riyami, Kenneth G. Paterson. Certificateless Public Key Cryptography. Advances in Cryptology — ASIACRYPT 2003, 2003, pp. 452-473.",
+    "doi": "10.1007/978-3-540-40061-5_29",
+    "catalogId": "EP2003-0126",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces certificateless public key cryptography and its two attackers, Type I (who can replace a user’s public key) and Type II (the key-generation center itself), the split that Exhibit 7’s two failed attacker runs follow."
+  },
+  {
+    "label": "Certificateless construction behind Exhibit 7",
+    "citation": "Qiong Huang, Duncan S. Wong. Generic Certificateless Encryption in the Standard Model. Advances in Information and Computer Security, 2007, pp. 278-291.",
+    "doi": "10.1007/978-3-540-75651-4_19",
+    "catalogId": "CL4647",
+    "checkedUtc": "2026-12-23",
+    "note": "Builds certificateless encryption from an IBE scheme, a public-key scheme and a one-time MAC; Exhibit 7 follows its envelope order, but because it reuses IND-CPA BasicIdent the paper’s security theorem does not carry over to the lab."
+  },
+  {
+    "label": "Malicious key-generation-center attacks",
+    "citation": "Man Ho Au, Jing Chen, Joseph K. Liu, Yi Mu, Duncan S. Wong, Guomin Yang. Malicious KGC Attacks in Certificateless Cryptography. ASIACCS 2007, ACM, 2007, pp. 302-311.",
+    "doi": "10.1145/1229285.1266997",
+    "catalogId": "EP2006-0255",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that a key-generation center which is malicious from the moment it creates its master keys, not only after an honest setup, breaks a class of earlier certificateless schemes, so they keep the key escrow that Exhibit 5 shows; it is a stronger Type II attacker than the one Exhibit 7 runs."
+  },
+  {
     "label": "Hashing identities to curve points",
     "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023.",
     "doi": "10.17487/RFC9380",

@@ -187,13 +187,6 @@ are additionally length-framed and committed inside the
 canonical teaching encoding. This is a defensive binding adaptation; it does not repair the missing
 IND-ID-CCA2 premise or turn the composition into a standardized CLE format.
 
-## Related Demos
-
-- [crypto-lab-pairing-gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/) — BLS signatures on the same BLS12-381 pairing this scheme is built on.
-- [crypto-lab-iron-letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) — ECIES/RSA-OAEP public-key encryption, the certificate-based alternative to IBE.
-- [crypto-lab-pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) — X.509 certificate distribution, exactly what identity-based addressing removes.
-- [crypto-lab-envelope-kms](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) — centralized key management and the DEK/KEK trust model, a cousin of IBE's key escrow.
-
 ## Stack
 
 - Vite + TypeScript strict + vanilla CSS
@@ -211,21 +204,40 @@ Decrypt:  M = V ⊕ H₂(e(d_ID, U))
 Correctness: e(d_ID, U) = e(s·Q_ID, r·P) = e(Q_ID, P_pub)^r
 ```
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Identity-based encryption construction.** Dan Boneh, Matt Franklin. Identity-Based Encryption from the Weil Pairing. Advances in Cryptology — CRYPTO 2001, 2001, pp. 213-229. [doi:10.1007/3-540-44647-8_13](https://doi.org/10.1007/3-540-44647-8_13). The original Boneh–Franklin conference paper for the IBE construction lineage.
 - **Original identity-based cryptography proposal.** Adi Shamir. Identity-Based Cryptosystems and Signature Schemes. CRYPTO ’84, LNCS 196, pp. 47–53, 1985. [doi:10.1007/3-540-39568-7_5](https://doi.org/10.1007/3-540-39568-7_5). Shamir’s original identity-based cryptography proposal explains the trusted key-generation-center model. It is the historical problem statement and signature proposal, not the later Boneh–Franklin pairing-based encryption construction.
+- **HIBE construction behind Exhibit 6.** Somindu C. Ramanna, Sanjit Chatterjee, Palash Sarkar. Variants of Waters’ Dual System Primitives Using Asymmetric Pairings. Public Key Cryptography — PKC 2012, 2012, pp. 298-315. [doi:10.1007/978-3-642-30057-8_18](https://doi.org/10.1007/978-3-642-30057-8_18). Recasts Waters’ dual-system encryption for asymmetric (Type 3) pairings, the kind BLS12-381 provides; Exhibit 6’s root, department and user key delegation follows the hierarchical scheme in Appendix G of the full version (ePrint 2012/024).
+- **Original certificateless public key cryptography paper.** Sattam S. Al-Riyami, Kenneth G. Paterson. Certificateless Public Key Cryptography. Advances in Cryptology — ASIACRYPT 2003, 2003, pp. 452-473. [doi:10.1007/978-3-540-40061-5_29](https://doi.org/10.1007/978-3-540-40061-5_29). Introduces certificateless public key cryptography and its two attackers, Type I (who can replace a user’s public key) and Type II (the key-generation center itself), the split that Exhibit 7’s two failed attacker runs follow.
+- **Certificateless construction behind Exhibit 7.** Qiong Huang, Duncan S. Wong. Generic Certificateless Encryption in the Standard Model. Advances in Information and Computer Security, 2007, pp. 278-291. [doi:10.1007/978-3-540-75651-4_19](https://doi.org/10.1007/978-3-540-75651-4_19). Builds certificateless encryption from an IBE scheme, a public-key scheme and a one-time MAC; Exhibit 7 follows its envelope order, but because it reuses IND-CPA BasicIdent the paper’s security theorem does not carry over to the lab.
+- **Malicious key-generation-center attacks.** Man Ho Au, Jing Chen, Joseph K. Liu, Yi Mu, Duncan S. Wong, Guomin Yang. Malicious KGC Attacks in Certificateless Cryptography. ASIACCS 2007, ACM, 2007, pp. 302-311. [doi:10.1145/1229285.1266997](https://doi.org/10.1145/1229285.1266997). Shows that a key-generation center which is malicious from the moment it creates its master keys, not only after an honest setup, breaks a class of earlier certificateless schemes, so they keep the key escrow that Exhibit 5 shows; it is a stronger Type II attacker than the one Exhibit 7 runs.
 - **Hashing identities to curve points.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Defines modern hash-to-curve methods relevant to the library-backed identity-to-BLS12-381 point mapping. This component reading does not certify the lab’s BasicIdent or certificateless composition as an interoperable protocol.
 - **EdDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The ECDSA specification is relevant to the real P-256 certificate signature in the PKI comparison. It is distinct from the pairing-based IBE construction and its key-generation trust model.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
+- [SM9 Forge](https://systemslibrarian.github.io/crypto-lab-sm9-forge/)
+- [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/)
+- [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/)
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

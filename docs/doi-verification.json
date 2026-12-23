@@ -90,6 +90,82 @@
       "errataSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
       "catalogRowAtCheck": 35053,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.1007/978-3-642-30057-8_18",
+      "title": "Variants of Waters’ Dual System Primitives Using Asymmetric Pairings",
+      "authors": [
+        "Somindu C. Ramanna",
+        "Sanjit Chatterjee",
+        "Palash Sarkar"
+      ],
+      "year": 2012,
+      "venue": "Public Key Cryptography – PKC 2012",
+      "publisher": "Springer",
+      "citation": "Somindu C. Ramanna, Sanjit Chatterjee, Palash Sarkar. Variants of Waters’ Dual System Primitives Using Asymmetric Pairings. Public Key Cryptography — PKC 2012, 2012, pp. 298-315.",
+      "catalogId": "EP2012-0024",
+      "catalogRowAtCheck": 14893,
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-30057-8_18",
+      "checkedUtc": "2026-12-23",
+      "pages": "298-315",
+      "editionNote": "Cites the PKC 2012 proceedings version. The hierarchical scheme Exhibit 6 follows is in Appendix G of the full version, ePrint 2012/024 (the catalog's eprint field)."
+    },
+    {
+      "doi": "10.1007/978-3-540-40061-5_29",
+      "title": "Certificateless Public Key Cryptography",
+      "authors": [
+        "Sattam S. Al-Riyami",
+        "Kenneth G. Paterson"
+      ],
+      "year": 2003,
+      "venue": "Advances in Cryptology - ASIACRYPT 2003",
+      "publisher": "Springer",
+      "citation": "Sattam S. Al-Riyami, Kenneth G. Paterson. Certificateless Public Key Cryptography. Advances in Cryptology — ASIACRYPT 2003, 2003, pp. 452-473.",
+      "catalogId": "EP2003-0126",
+      "catalogRowAtCheck": 10924,
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-40061-5_29",
+      "checkedUtc": "2026-12-23",
+      "pages": "452-473"
+    },
+    {
+      "doi": "10.1007/978-3-540-75651-4_19",
+      "title": "Generic Certificateless Encryption in the Standard Model",
+      "authors": [
+        "Qiong Huang",
+        "Duncan S. Wong"
+      ],
+      "year": 2007,
+      "venue": "Advances in Information and Computer Security",
+      "publisher": "Springer",
+      "citation": "Qiong Huang, Duncan S. Wong. Generic Certificateless Encryption in the Standard Model. Advances in Information and Computer Security, 2007, pp. 278-291.",
+      "catalogId": "CL4647",
+      "catalogRowAtCheck": 4904,
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-75651-4_19",
+      "checkedUtc": "2026-12-23",
+      "pages": "278-291"
+    },
+    {
+      "doi": "10.1145/1229285.1266997",
+      "title": "Malicious KGC Attacks in Certificateless Cryptography",
+      "authors": [
+        "Man Ho Au",
+        "Jing Chen",
+        "Joseph K. Liu",
+        "Yi Mu",
+        "Duncan S. Wong",
+        "Guomin Yang"
+      ],
+      "year": 2007,
+      "venue": "Proceedings of the 2nd ACM Symposium on Information, Computer and Communications Security (ASIACCS 2007)",
+      "publisher": "Association for Computing Machinery",
+      "citation": "Man Ho Au, Jing Chen, Joseph K. Liu, Yi Mu, Duncan S. Wong, Guomin Yang. Malicious KGC Attacks in Certificateless Cryptography. ASIACCS 2007, ACM, 2007, pp. 302-311.",
+      "catalogId": "EP2006-0255",
+      "catalogRowAtCheck": 12041,
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1229285.1266997",
+      "checkedUtc": "2026-12-23",
+      "pages": "302-311",
+      "catalogYearAtCheck": 2006,
+      "editionNote": "Cites the ASIACCS 2007 proceedings version (OpenAlex publication year 2007). The catalog year 2006 is that of the ePrint 2006/255 preprint. Author order as in the catalog row; OpenAlex lists the same six authors."
     }
   ],
   "catalogSelection": {
