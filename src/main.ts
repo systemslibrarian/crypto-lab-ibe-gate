@@ -453,14 +453,14 @@ function renderApp() {
       <span class="vl-item vl-note">Never leaves the PKG.</span>
     </div>
 
-    <nav aria-label="Exhibits" class="tab-nav" role="tablist">
-      <button class="tab-btn" role="tab" aria-selected="true"  aria-controls="panel-setup"     id="tab-setup"     data-tab="setup">1 · Setup Ceremony</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-encrypt"   id="tab-encrypt"   data-tab="encrypt">2 · Encrypt to Stranger</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-wrongkey"  id="tab-wrongkey"  data-tab="wrongkey">3 · Wrong Key = Garbage</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-timelimit" id="tab-timelimit" data-tab="timelimit">4 · Time-Limited</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-escrow"    id="tab-escrow"    data-tab="escrow">5 · PKG Escrow Tradeoff</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-hibe"      id="tab-hibe"      data-tab="hibe">6 · HIBE Delegation</button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cle"       id="tab-cle"       data-tab="cle">7 · PKI, IBE, or CLE?</button>
+    <nav aria-label="Exhibits" class="exhibit-strip" role="tablist">
+      <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="true"  aria-controls="panel-setup"     id="tab-setup"     data-tab="setup"><span class="exhibit-strip-num" aria-hidden="true">01</span> Setup Ceremony</button>
+      <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-encrypt"   id="tab-encrypt"   data-tab="encrypt"   tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encrypt to Stranger</button>
+      <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-wrongkey"  id="tab-wrongkey"  data-tab="wrongkey"  tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Wrong Key = Garbage</button>
+      <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-timelimit" id="tab-timelimit" data-tab="timelimit" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Time-Limited</button>
+      <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-escrow"    id="tab-escrow"    data-tab="escrow"    tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> PKG Escrow Tradeoff</button>
+      <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-hibe"      id="tab-hibe"      data-tab="hibe"      tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> HIBE Delegation</button>
+      <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-cle"       id="tab-cle"       data-tab="cle"       tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">07</span> PKI, IBE, or CLE?</button>
     </nav>
 
     <main id="main-content">
@@ -472,30 +472,48 @@ function renderApp() {
       ${exhibit6()}
       ${exhibit7()}
     </main>
-<footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;font-family:ui-monospace,Menlo,Consolas,monospace">
-  <div><strong>Related demos:</strong> <a href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/" style="color:var(--cyan)">pairing-gate</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-iron-letter/" style="color:var(--cyan)">iron-letter</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/" style="color:var(--cyan)">pki-chain</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-envelope-kms/" style="color:var(--cyan)">envelope-kms</a></div>
-  <div style="margin-top:.5rem"><a href="https://github.com/systemslibrarian/crypto-lab-ibe-gate" style="color:var(--cyan)">Source on GitHub</a> &middot; <a href="https://crypto-lab.systemslibrarian.dev/" style="color:var(--cyan)">More crypto-lab demos</a></div>
-  <div style="margin-top:.75rem;color:var(--text-dim)">&ldquo;So whether you eat or drink or whatever you do, do it all for the glory of God.&rdquo; &mdash; 1 Corinthians 10:31</div>
-</footer>
   `;
 
-  // Tab switching with ARIA
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
+  // The exhibit strip is a WAI-ARIA tablist. A click (or Enter / Space) shows
+  // the panel and brings its top to just under the sticky top bar (the panel's
+  // scroll-margin-top); the arrow keys, Home and End move between tabs with a
+  // roving tabindex and show the panel without scrolling the strip away.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
+  const selectTab = (btn: HTMLButtonElement): HTMLElement => {
+    const tab = btn.dataset.tab!;
+    tabs.forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+      b.tabIndex = -1;
+    });
+    document.querySelectorAll<HTMLElement>('.panel').forEach((p) => {
+      p.classList.remove('active');
+      p.setAttribute('aria-hidden', 'true');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    btn.tabIndex = 0;
+    const panel = document.getElementById(`panel-${tab}`)!;
+    panel.classList.add('active');
+    panel.setAttribute('aria-hidden', 'false');
+    return panel;
+  };
+  tabs.forEach((btn, i) => {
     btn.addEventListener('click', () => {
-      const tab = (btn as HTMLElement).dataset.tab!;
-      document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      document.querySelectorAll<HTMLElement>('.panel').forEach((p) => {
-        p.classList.remove('active');
-        p.setAttribute('aria-hidden', 'true');
-      });
-      btn.classList.add('active');
-      (btn as HTMLButtonElement).setAttribute('aria-selected', 'true');
-      const panel = document.getElementById(`panel-${tab}`)!;
-      panel.classList.add('active');
-      panel.setAttribute('aria-hidden', 'false');
+      selectTab(btn).scrollIntoView({ block: 'start' });
+    });
+    btn.addEventListener('keydown', (e) => {
+      const last = tabs.length - 1;
+      const next =
+        e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+        : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+        : e.key === 'Home' ? 0
+        : e.key === 'End' ? last
+        : -1;
+      if (next < 0) return;
+      e.preventDefault();
+      selectTab(tabs[next]);
+      tabs[next].focus();
     });
   });
 
