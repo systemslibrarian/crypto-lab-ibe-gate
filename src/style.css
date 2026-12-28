@@ -758,6 +758,46 @@ body {
   .btn { transition: none; }
 }
 
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1.25rem 0 0; border: 1px solid var(--cyan); background: var(--surface); }
+.cl-hero + .challenge-callout a { color: var(--cyan); font-weight: 700; }
+#challenge {
+  --student-accent: var(--cyan);
+  --student-accent-hover: #66e4ff;
+  --student-accent-ink: #0a0a0f;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface2);
+  --student-surface-3: #26263a;
+  --student-border: var(--border-strong);
+  --student-border-strong: #8a8a98;
+  --student-text: var(--text);
+  --student-text-dim: #c8c8dc;
+  --student-text-muted: #a0a0bc;
+  --student-neutral: #a0a0bc;
+  --student-neutral-bg: var(--surface2);
+  --student-ok: var(--green);
+  --student-ok-bg: #0c2a1c;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--amber);
+  --student-warning-bg: #2e2410;
+  --student-alarm: #ff7f9c;
+  --student-alarm-bg: #351622;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+
 /* The end of the page: Further reading, Related demos, the verse. All three
    sit in .page-column after #app, so they share <main>'s column. This lab has
    no --accent, so the accent here is --cyan. */

@@ -1,4 +1,5 @@
 import './style.css';
+import { mountIbeGateChallenge } from './student-challenge.ts';
 import { escapeHtml } from './escape.ts';
 import { bls12_381 as bls } from '@noble/curves/bls12-381.js';
 import {
@@ -461,6 +462,7 @@ function renderApp() {
       <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-escrow"    id="tab-escrow"    data-tab="escrow"    tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> PKG Escrow Tradeoff</button>
       <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-hibe"      id="tab-hibe"      data-tab="hibe"      tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> HIBE Delegation</button>
       <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-cle"       id="tab-cle"       data-tab="cle"       tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">07</span> PKI, IBE, or CLE?</button>
+      <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-challenge" id="tab-challenge" data-tab="challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</button>
     </nav>
 
     <main id="main-content">
@@ -471,6 +473,9 @@ function renderApp() {
       ${exhibit5()}
       ${exhibit6()}
       ${exhibit7()}
+      <div class="panel" id="panel-challenge" role="tabpanel" aria-labelledby="tab-challenge" aria-hidden="true">
+        <section id="challenge"></section>
+      </div>
     </main>
   `;
 
@@ -524,6 +529,8 @@ function renderApp() {
   wireExhibit5();
   wireExhibit6();
   wireExhibit7();
+  // The callout, #challenge and shared programs open the Challenge's own tab.
+  mountIbeGateChallenge(document.getElementById('challenge')!, () => document.getElementById('tab-challenge')!.click());
 }
 
 // ─── Exhibit 1: Setup Ceremony ────────────────────────────────────────────────

@@ -123,7 +123,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // re-highlights.
   await expect(page.locator('#btn-setup')).toBeVisible();
   await expect(page.locator('#flow-svg')).toBeVisible();
-  await expect(page.locator('.tab-btn')).toHaveCount(7);
+  // Seven exhibits and the Challenge, which has its own tests in challenge.spec.ts.
+  await expect(page.locator('.tab-btn')).toHaveCount(8);
   // …and that the exhibits really are empty here, so a scan of this state is
   // measuring the shell rather than silently measuring nothing.
   await expect(page.locator('#term-setup')).toHaveText('Waiting to run setup…');

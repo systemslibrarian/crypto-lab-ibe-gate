@@ -30,6 +30,9 @@ The actor runs are bounded one-shot cases rather than full adaptive games: Type 
 group-element guess for the absent target partial key, Type II creates an unrelated RSA key internally,
 and no extraction or decryption oracle is simulated.
 
+The last tab is a **Challenge**: write a Python program that predicts which attackers can decrypt a
+message under PKI, IBE and certificateless encryption.
+
 **One deliberate deviation from the paper.** Boneh-Franklin define BasicIdent over a *symmetric*
 admissible bilinear map `ê: G1 × G1 → G2` — Q_ID, P, P_pub and the ciphertext component rP all
 live in the same group, and the security reduction is to BDH in ⟨G1, G2, ê⟩. BLS12-381 has no
@@ -104,14 +107,14 @@ npm run dev
 ## Run the Tests
 
 ```bash
-npm test            # 51 Vitest tests (IBE, HIBE, CLE/PKI, and palette)
+npm test            # 66 Vitest tests (IBE, HIBE, CLE/PKI, palette, and the Challenge) and the Python kit's tests
 npm run build       # tsc + production bundle (the browser gate runs against this)
-npm run test:a11y   # Playwright: 18 functional + 2 full-state WCAG/reflow drives
+npm run test:a11y   # Playwright: functional tests, full-state WCAG/reflow drives, and the Challenge
 npm run test:mutations        # 10 certificateless mutations, replayed on a clean baseline
 npm run test:mutations:hibe   # 9 HIBE delegation mutations, each killed by a named test
 ```
 
-`npm run test:a11y` runs the whole `e2e/` directory, which is two gates:
+`npm run test:a11y` runs the whole `e2e/` directory: `e2e/challenge.spec.ts` for the Challenge, and two gates:
 
 - **`e2e/functional.spec.ts`** — drives the built page in Chromium and asserts
   the states the page claims, so the exhibits are tested rather than merely
@@ -162,6 +165,13 @@ identity/context binding, tag and outer-ciphertext tampering, uniform public rej
 and Type-II capability sets, the combined-compromise control, real P-256 certificate verification, and
 the difference between future CA redirection and decryption of a recorded ciphertext.
 
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 14 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
+
 ### HIBE construction and limits
 
 The HIBE core follows Appendix G of Ramanna, Chatterjee & Sarkar, *Variants of Waters' Dual-System
@@ -186,6 +196,29 @@ the attacker-facing API. That result-shape boundary is not a constant-time claim
 are additionally length-framed and committed inside the
 canonical teaching encoding. This is a defensive binding adaptation; it does not repair the missing
 IND-ID-CCA2 premise or turn the composition into a standardized CLE format.
+
+## Challenge: Who Can Decrypt?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-ibe-gate/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| eight attackers, each with the kind of encryption, the user, whether the message was recorded before the attack, whether the attacker can change the directory, and the keys that it has stolen | a list of eight answers: `True` if the attacker can decrypt its message, `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then makes fresh keys, a certificate authority and a key generation centre, encrypts every message with the lab's own code, and lets each attacker try with exactly the keys that it has.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks for each layer who can open it. |
+| The starter, which answers `False` for everyone | none | In every game three or four attackers succeed. |
+| A program that treats certificateless encryption like IBE | none | In every game the KGC's key alone fails for at least one certificateless message. |
+| The best guess without the facts | 1 in 126 | There are 126 possible lists of answers, and all are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. In this game a stolen CA key redirects a future message only if the attacker can also change the directory in which senders look up certificates. The seventh exhibit hands the false certificate to the sender directly.
+
+The rules of the game are in `src/challenge/who-can-decrypt.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `ibe-gate-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## Stack
 

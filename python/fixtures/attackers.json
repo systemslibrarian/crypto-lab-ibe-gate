@@ -1,0 +1,60 @@
+{
+ "about": "Attackers with answers worked out by hand. PKI and IBE: exhibits 4 and 7 of the page (the PKG can derive every key; a stolen CA key redirects only future messages). CLE: the two layers of Huang and Wong, ePrint 2007/095, section 4.2, and the type I and type II attackers of Al-Riyami and Paterson, ePrint 2003/126. The page and the kit both have to reproduce them.",
+ "cases": [
+  {
+   "why": "PKI: with the CA key the attacker signs a certificate for its own key, and the sender uses that key for a later message.",
+   "case": {"route": "PKI", "to": "alice", "sent": "future", "directory": "attacker", "attacker_has": ["CA key"]},
+   "answer": true
+  },
+  {
+   "why": "PKI: the recorded message was encrypted for the real key. The CA never had the private key.",
+   "case": {"route": "PKI", "to": "alice", "sent": "recorded", "directory": "attacker", "attacker_has": ["CA key"]},
+   "answer": false
+  },
+  {
+   "why": "PKI: a false entry without a valid certificate is refused by the sender.",
+   "case": {"route": "PKI", "to": "bob", "sent": "future", "directory": "attacker", "attacker_has": ["KGC master secret", "identity key of bob", "user secret of alice"]},
+   "answer": false
+  },
+  {
+   "why": "PKI: the CA key alone does not help when the attacker cannot change the directory.",
+   "case": {"route": "PKI", "to": "bob", "sent": "future", "directory": "safe", "attacker_has": ["CA key"]},
+   "answer": false
+  },
+  {
+   "why": "PKI: the user secret opens an old message.",
+   "case": {"route": "PKI", "to": "bob", "sent": "recorded", "directory": "safe", "attacker_has": ["user secret of bob"]},
+   "answer": true
+  },
+  {
+   "why": "IBE: the master secret gives the whole private key, also for an old message. This is key escrow.",
+   "case": {"route": "IBE", "to": "alice", "sent": "recorded", "directory": "safe", "attacker_has": ["KGC master secret"]},
+   "answer": true
+  },
+  {
+   "why": "IBE: the key of another identity does not help, and a user secret is not used at all.",
+   "case": {"route": "IBE", "to": "alice", "sent": "future", "directory": "attacker", "attacker_has": ["CA key", "user secret of alice", "identity key of bob", "user secret of bob"]},
+   "answer": false
+  },
+  {
+   "why": "CLE, type II: the KGC has the identity key but not the user secret.",
+   "case": {"route": "CLE", "to": "bob", "sent": "recorded", "directory": "attacker", "attacker_has": ["CA key", "KGC master secret", "identity key of bob"]},
+   "answer": false
+  },
+  {
+   "why": "CLE, type I: the attacker replaced the user's public key but has no identity key.",
+   "case": {"route": "CLE", "to": "bob", "sent": "future", "directory": "attacker", "attacker_has": ["identity key of alice", "user secret of alice"]},
+   "answer": false
+  },
+  {
+   "why": "CLE: both at once, the identity key and a replaced public key.",
+   "case": {"route": "CLE", "to": "alice", "sent": "future", "directory": "attacker", "attacker_has": ["identity key of alice"]},
+   "answer": true
+  },
+  {
+   "why": "CLE: both parts of the real private key open an old message.",
+   "case": {"route": "CLE", "to": "alice", "sent": "recorded", "directory": "safe", "attacker_has": ["KGC master secret", "user secret of alice"]},
+   "answer": true
+  }
+ ]
+}
