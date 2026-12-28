@@ -1316,7 +1316,8 @@ Distributed PKG:
   → No single PKG can impersonate users alone
 
 The 2001 BasicIdent scheme has NONE of these.
-Every production IBE deployment uses one or more.
+A deployment has to add them. RFC 5408, on IBE architecture,
+suggests one PKG for each name space. That PKG holds the master secret.
       </div>
     </div>
     <div class="cross-links">

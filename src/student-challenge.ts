@@ -31,8 +31,8 @@ export function mountIbeGateChallenge(panel: HTMLElement, reveal: () => void): v
         predict:
           'Suppose that an attacker has stolen the KGC master secret and nothing else, and the directory is safe. Before you run anything, decide which of the three kinds of messages it can read, and whether old messages are safe.',
         notes: [
-          'The exhibits call the key generation centre PKG in IBE and KGC in the last tab. Here it is always the KGC.',
-          'The attacker uses its possibilities as well as it can. If a false key in the directory would not help, it leaves the directory as it is.',
+          'Exhibits 1 to 6 call the key generation centre PKG, and Exhibit 7 calls it KGC. Here it is always the KGC.',
+          'The attacker uses its possibilities as well as it can. It leaves the directory as it is if it already has the user secret of the right user.',
           'In every game, three or four of the eight attackers succeed.',
         ],
         links: [

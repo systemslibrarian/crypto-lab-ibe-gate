@@ -53,7 +53,8 @@ The three routes:
 - `CLE`: the message is encrypted twice. The inner layer is IBE for the name. The outer layer uses the
   user's own public key from the directory. There is no certificate, so the sender uses the key that it finds.
 
-When the attacker can change the directory, it puts in a public key of its own, if that helps.
+When the attacker can change the directory, it puts in a public key of its own, unless it already has the user
+secret of the right user.
 
 `predict(scenario)` must return a list of eight answers, in the same order as `cases`: `True` if the
 attacker can decrypt the message, `False` if not.

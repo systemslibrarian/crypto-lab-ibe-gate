@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T01:42:15.013Z",
+  "recordedAt": "2026-12-28T16:30:47.524Z",
   "testFile": "src/challenge",
   "sourceSha256": "55498ca5aa910bf0bf7a6a9843327131f4def7d93d283a5aaeef243a2391920f",
-  "baselineArtifactSha256": "c769f32b7d709bc0cde7a9dc75b5d05bd7496a0ae7fb78b3b3d1c1c17b054451",
-  "restoredArtifactSha256": "c769f32b7d709bc0cde7a9dc75b5d05bd7496a0ae7fb78b3b3d1c1c17b054451",
+  "baselineArtifactSha256": "e1961ef718817f59b09d11eccc59cec39adfd43c1acc668b9fec5b831ef2792b",
+  "restoredArtifactSha256": "e1961ef718817f59b09d11eccc59cec39adfd43c1acc668b9fec5b831ef2792b",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "6e683f3e527e3561ad0a692028622ed08841c8a16e1490f203a52afad00c3edf",
+      "artifactSha256": "c8916b6bb5c171a87e2e7bcf45a2cfa3976d9e1a74829d27c5cc40f1f44646e9",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "226cd951f0bcecdcc806cd62ef2829ca657a2f5da1694c4eb82f8aa51e0e78f0",
+      "artifactSha256": "aea9cd72188f917fc2a457d31a1501d32411dd5a367ef8ce8d175df114163c66",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "the sender takes a false certificate",
       "file": "src/challenge/who-can-decrypt.ts",
-      "artifactSha256": "d2e4e3f9a4281839c42bb1dd14dae6085d888a02feb8ced27e33de311f472627",
+      "artifactSha256": "94c7ed07feb7ea5e5525579104cf183b876af187e7340de2f430a1902a9f13e6",
       "failedTest": "reproduces every attacker that was worked out by hand, with real keys and ciphertexts"
     },
     {
       "name": "a false key opens a recorded message",
       "file": "src/challenge/who-can-decrypt.ts",
-      "artifactSha256": "4bca07c7e9da6a7a78de13bc4a7c967bfd8de028f10b46d5f126fe2e21753b21",
+      "artifactSha256": "b3c98830cd48b5fe977057abb575549851629953142f4e4a7a37f02a12346f70",
       "failedTest": "reproduces every attacker that was worked out by hand, with real keys and ciphertexts"
     },
     {
       "name": "the master secret gives no identity key",
       "file": "src/challenge/who-can-decrypt.ts",
-      "artifactSha256": "cdcb347dbf25d8aebf9ba69a8d2c779655c0ced25cdea4bc2a77c4d219d360f2",
+      "artifactSha256": "812cb3a367680cde8f7e7597475e1f92f04c6e705980c59c74567601367dc59e",
       "failedTest": "reproduces every attacker that was worked out by hand, with real keys and ciphertexts"
     }
   ],

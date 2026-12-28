@@ -1,5 +1,5 @@
 {
- "about": "Attackers with answers worked out by hand. PKI and IBE: exhibits 4 and 7 of the page (the PKG can derive every key; a stolen CA key redirects only future messages). CLE: the two layers of Huang and Wong, ePrint 2007/095, section 4.2, and the type I and type II attackers of Al-Riyami and Paterson, ePrint 2003/126. The page and the kit both have to reproduce them.",
+ "about": "Attackers with answers worked out by hand. PKI and IBE: exhibits 5 and 7 of the page (the PKG can derive every key; a stolen CA key redirects only future messages). CLE: the two layers of Huang and Wong, ePrint 2007/095, section 4.2, and the type I and type II attackers of Al-Riyami and Paterson, ePrint 2003/126. The page and the kit both have to reproduce them.",
  "cases": [
   {
    "why": "PKI: with the CA key the attacker signs a certificate for its own key, and the sender uses that key for a later message.",
