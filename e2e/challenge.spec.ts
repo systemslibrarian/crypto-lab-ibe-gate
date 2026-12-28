@@ -66,7 +66,7 @@ test.describe('Python Challenge, this lab', () => {
     await expect(panel).toBeHidden();
     await page.locator('#tab-challenge').click();
     await expect(panel).toBeVisible();
-    await expect(page.locator('[role="tabpanel"]:not([hidden])')).toHaveCount(1);
+    await expect(page.locator('[role="tabpanel"]:visible')).toHaveCount(1);
     await page.locator('#student-code').fill(EXERCISES[0]!.solution);
     // Another tab hides the panel. The callout opens it again, with the same program in it.
     await page.locator('#tab-encrypt').click();
